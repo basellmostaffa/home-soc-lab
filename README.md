@@ -267,7 +267,9 @@ Re-check the file after any Apply in Virtual Network Editor, because Apply may r
 - [ ] Next attack ideas: write the custom UAC rule above and re-run T1548.002-1 to watch it fire (prove the gap → fill it); then try a benign-binary LOLBAS test for the prebuilt query rules  ← **next**
 - [ ] Later: upgrade the Fleet Server agent (9.5.0) first, then the other agents (PC-01 9.5.1, sensor 9.5.7)
 - [ ] Next options: prebuilt network rules / external alerts in Security · Velociraptor · SOC-TOOLS
-- [ ] Velociraptor server
+- [x] Velociraptor DFIR server on the SENSOR (0.77.4, single Go binary). GitHub ships the Linux binary gzipped (`...-linux-amd64.gz` → `gunzip`). `config generate -i`: Self Signed SSL, 10-year PKI, **public hostname = the sensor `192.168.52.50`** (not a client IP), frontend `0.0.0.0:8000`, GUI `0.0.0.0:8889` (edit the GUI `bind_address` from `127.0.0.1`), datastore `/opt/velociraptor`. Client config: `velociraptor --config server.config.yaml config client > client.config.yaml`. Runs as systemd `velociraptor_server`. GUI at `https://192.168.52.50:8889`
+- [x] First Velociraptor client: PC-01. Windows binary is only offered gzipped (`...-windows-amd64.exe.gz`) or as `.msi` — **no bare `.exe`** (the plain `.exe` URL 404s, which looked like a firewall block). FortiGate also throttled the big GitHub download on PC-01; fetched on the host and moved it over. Install: `velociraptor.exe --config client.config.yaml service install`. Client appeared in the GUI, ran `Windows.System.Pslist` (133 processes with SHA256 + signature trust) — remote forensics working
+- [ ] Deploy the Velociraptor client to PC-02 / PDC / ADC; try a hunt for the T1548.002 `mscfile` UAC-bypass key across hosts
 - [x] Elastic Defend on PC-02 + PDC + ADC (above). Remaining: PC-03 / any other Win11 — just power them on, they auto-install from their policy
 - [ ] SOC-TOOLS: DFIR-IRIS + MISP (+ link to Shuffle)
 - [ ] SOAR / automation with `n8n` (self-hosted): build playbooks on real lab data, e.g. Elastic alert (webhook) → VirusTotal hash enrichment → open DFIR-IRIS case + notify → Velociraptor host isolation → log IOC in MISP
