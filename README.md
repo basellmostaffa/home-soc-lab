@@ -50,7 +50,7 @@ Run the lab like a company with a SOC team, so the full SOC toolset can be learn
 | DFIR | Velociraptor |
 | Case management | DFIR-IRIS |
 | Threat intel | MISP |
-| SOAR | Shuffle |
+| SOAR / Automation | Shuffle, n8n |
 
 Attacks come from Kali, Atomic Red Team and Caldera.
 
@@ -270,6 +270,7 @@ Re-check the file after any Apply in Virtual Network Editor, because Apply may r
 - [ ] Velociraptor server
 - [x] Elastic Defend on PC-02 + PDC + ADC (above). Remaining: PC-03 / any other Win11 — just power them on, they auto-install from their policy
 - [ ] SOC-TOOLS: DFIR-IRIS + MISP (+ link to Shuffle)
+- [ ] SOAR / automation with `n8n` (self-hosted): build playbooks on real lab data, e.g. Elastic alert (webhook) → VirusTotal hash enrichment → open DFIR-IRIS case + notify → Velociraptor host isolation → log IOC in MISP
 - [ ] Atomic Red Team / Caldera scenarios (AD attacks: Kerberoasting, AS-REP, DCSync, PtH, BloodHound)
 - [ ] Optional: new AD `corp.home.arpa`, Sophos Home, modern DMZ web server
 
