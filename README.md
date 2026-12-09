@@ -4,11 +4,15 @@ Personal home lab that simulates a small company with its own SOC team, built to
 
 These notes keep the real **private** lab IPs (RFC1918 — `192.168.x` / `10.x`, not reachable from the internet). The AD domain is shown as the reserved internal name `corp.home.arpa`. Passwords, tokens and keys are never written here.
 
+## Target architecture
+
+![Home SOC lab — target architecture](screenshots/lab-target.png)
+
 - Started: 2026-12-07
 - Last update: 2026-12-09
-- Diagrams in this folder:
+- Diagrams (editable sources) in this folder:
   - `lab-current.drawio`: the lab as it is today.
-  - `lab-target.drawio`: the design we are building toward.
+  - `lab-target.drawio`: the design we are building toward (rendered above).
 
 ---
 
