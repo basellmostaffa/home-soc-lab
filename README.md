@@ -10,9 +10,7 @@ These notes keep the real **private** lab IPs (RFC1918 — `192.168.x` / `10.x`,
 
 - Started: 2026-12-07
 - Last update: 2026-12-09
-- Diagrams (editable sources) in this folder:
-  - `lab-current.drawio`: the lab as it is today.
-  - `lab-target.drawio`: the design we are building toward (rendered above).
+- Editable source of the diagram above: `lab-target.drawio` (kept up to date as the lab grows).
 
 ---
 
