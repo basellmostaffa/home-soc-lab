@@ -14,6 +14,30 @@ These notes keep the real **private** lab IPs (RFC1918 — `192.168.x` / `10.x`,
 
 ---
 
+## Evidence — NDR, XDR and detection working end to end
+
+**1. NDR — Zeek logs in Elastic.** The sensor ships Zeek `zeek.http` events into Elastic, giving network visibility over the LAN and DMZ.
+
+![Zeek NDR logs in Discover](screenshots/01-zeek-ndr-logs.webp)
+
+**2. Detection engineering — prebuilt rules enabled.** 127 High/Critical Elastic Security rules enabled (Windows + Elastic Defend tags, plus External Alerts for the Suricata/Zeek NDR layer). All rules run clean on the 8 GB Elastic VM.
+
+![Enabled detection rules](screenshots/02-detection-rules-enabled.png)
+
+**3. XDR — Elastic Defend prevents and tells the story.** A simulated credential-dumping attack (Atomic Red Team T1003.001) on `pc-01`: Elastic Defend blocked every payload and raised Malware Prevention alerts. The analyzer shows the full process tree `WindowsTerminal.exe → powershell.exe → payload`.
+
+![Malware Prevention — process-tree analyzer](screenshots/03-malware-prevention-analyzer.png)
+
+**4. Alert triage — grouping to cut the noise.** Alerts grouped by `process.parent.name` collapse 99 raw alerts into two stories: the EDR malware chain and the NDR (Suricata) External Alerts group.
+
+![Alert triage by grouping](screenshots/04-alerts-triage-grouping.png)
+
+**5. Threat-intel enrichment — VirusTotal verdict.** The blocked payload's SHA-256 enriched on VirusTotal: 46/71 vendors flag it malicious (`trojan.leonem`), confirming the detection as a true positive (authorized test).
+
+![VirusTotal verdict 46/71](screenshots/05-virustotal-verdict.png)
+
+---
+
 ## 1. Goal
 
 Run the lab like a company with a SOC team, so the full SOC toolset can be learned hands-on:
