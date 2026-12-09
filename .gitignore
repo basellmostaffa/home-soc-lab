@@ -1,0 +1,12 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.bkp
+*.dtmp
+.\$*
+
+# Archives / raw captures
+*.rar
+*.zip
+*.evtx
+*.pcap
