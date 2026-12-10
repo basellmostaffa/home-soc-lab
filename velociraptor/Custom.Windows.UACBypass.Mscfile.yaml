@@ -1,0 +1,23 @@
+name: Custom.Windows.UACBypass.Mscfile
+description: |
+  Hunt for the "Event Viewer" UAC bypass persistence artifact (MITRE ATT&CK
+  T1548.002). The technique hijacks the HKCU mscfile shell-open-command key so
+  that launching the auto-elevating eventvwr.exe runs an attacker payload with
+  high integrity. A benign value here is empty or mmc.exe; anything else
+  (cmd.exe, powershell.exe, a script path) is suspicious.
+
+  Written after finding that the prebuilt "Bypass UAC via Event Viewer" rule did
+  not alert on this lab's Elastic Defend telemetry (registry-path pattern
+  mismatch). Validated with Velociraptor: 0 rows on a clean host, 2 rows after
+  the key was planted (both the \Software\Classes\ and the _Classes hive views).
+type: CLIENT
+sources:
+  - query: |
+      SELECT OSPath,
+             Data.value AS Value,
+             Mtime
+      FROM glob(
+        globs=['HKEY_USERS\*\mscfile\shell\open\command\*',
+               'HKEY_USERS\*\Software\Classes\mscfile\shell\open\command\*'],
+        accessor="registry")
+      WHERE Value =~ "(?i)cmd|powershell|wscript|cscript|mshta|rundll32|\\.bat|\\.ps1|\\.vbs"
