@@ -274,6 +274,7 @@ Re-check the file after any Apply in Virtual Network Editor, because Apply may r
 - [x] Elastic Defend on PC-02 + PDC + ADC (above). Remaining: PC-03 / any other Win11 — just power them on, they auto-install from their policy
 - [ ] SOC-TOOLS: DFIR-IRIS + MISP (+ link to Shuffle)
 - [ ] SOAR / automation with `n8n` (self-hosted): build playbooks on real lab data, e.g. Elastic alert (webhook) → VirusTotal hash enrichment → open DFIR-IRIS case + notify → Velociraptor host isolation → log IOC in MISP
+- [ ] FortiGate **FSSO** (Fortinet Single Sign-On): map IP ↔ AD username so the firewall sees traffic by user, not just IP. Simplest mode first — **Agentless polling** (FortiGate polls the DCs' security logon events 4768/4624). Then: user-based firewall policies + see users by name in FortiView → User Monitor; richer user↔network correlation for Elastic too
 - [ ] Atomic Red Team / Caldera scenarios (AD attacks: Kerberoasting, AS-REP, DCSync, PtH, BloodHound)
 - [ ] Optional: new AD `corp.home.arpa`, Sophos Home, modern DMZ web server
 
